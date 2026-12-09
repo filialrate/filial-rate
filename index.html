@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FILIAL RATE — RTS</title>
+<meta name="claude:search" content="Official website of FILIAL RATE, a real-time strategy game for Windows and Android with twelve animal totems of the Eastern calendar. Visitors read about the game, browse screenshots and totem tanks, watch YouTube streams, read the change log and download the free beta. Dark sci-fi look with neon green and gold, in Russian, English and Korean.">
+<meta name="description" content="FILIAL RATE — стратегия в реальном времени для ПК и Android: 4 армии, 12 тотемов восточного календаря, бесплатная бета.">
+<meta property="og:title" content="FILIAL RATE — RTS">
+<meta property="og:description" content="Real-time strategy for PC and Android. 12 totems, 4 armies, free beta.">
+<meta property="og:image" content="hero.webp">
+<link rel="icon" href="icon32.png">
+<link rel="apple-touch-icon" href="icon192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Exo+2:wght@400;600;700&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the game's own command-console voice, confident and short.
+   IDEA: the site behaves like the game's main menu — bevelled gold frames with neon green glass.
+   PICTURE: the key art (blue tank before the green citadel) with the owl emblem, then real in-game shots.
+   COLOUR and TYPE: night ground #050d08, neon green #46f06a, gold #f2c14e; Russo One titles, Exo 2 text, Korean in Black Han Sans / Noto Sans KR.
+   LAYOUT: full-bleed bands; menu-like nav; hero art fills the first screen; cards in frames. */
+:root{color-scheme:dark;--bg:#08090a;--bg2:#101312;--panel:#141a16;--ink:#e9f3ea;--dim:#9db8a3;--g:#46f06a;--g2:#1f9e3a;--gold:#f2c14e;--gold2:#a87a1c;--line:rgba(242,193,78,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Exo 2","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Russo One","Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+:lang(ko) h1,:lang(ko) h2,:lang(ko) h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif}
+a{color:var(--g)}img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(30px,4.2vw,46px);color:var(--gold);text-shadow:0 2px 0 #3d2a05,0 0 24px rgba(242,193,78,.25)}
+.lead{color:var(--dim);max-width:68ch;margin:12px 0 0;font-size:17px}
+.frame{background:linear-gradient(180deg,rgba(70,240,106,.08),rgba(0,0,0,.25)),var(--panel);border:2px solid var(--gold2);border-radius:14px;box-shadow:inset 0 0 0 1px rgba(70,240,106,.35),0 10px 30px rgba(0,0,0,.45)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font:20px "Russo One","Black Han Sans",sans-serif;text-decoration:none;color:#fff8de;background:linear-gradient(180deg,#2fd456,#0d7a2a);border:2px solid var(--gold);box-shadow:0 0 0 2px #3d2a05,0 0 22px rgba(70,240,106,.45);text-shadow:0 2px 0 #063d14;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 2px #3d2a05,0 0 34px rgba(70,240,106,.7)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.off{filter:grayscale(.75);opacity:.75;cursor:default}
+.btn svg{width:24px;height:24px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;transition:transform .25s;background:rgba(8,9,10,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:8px max(5vw,16px);max-width:none}
+.top .brand img{height:48px;width:auto}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600}
+.nav a:hover{background:rgba(70,240,106,.12);color:var(--g)}
+.lang{display:flex;border:1px solid var(--gold2);border-radius:10px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--dim);font:600 14px "Exo 2",sans-serif;min-width:44px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:#1d1403}
+@media(max-width:900px){.nav{display:none}.lang{margin-left:auto}}
+.top.hide{transform:translateY(-100%);position:fixed;left:0;right:0}
+</style>
+<header class="top hide" id="topbar"><div class="wrap">
+  <a class="brand" href="#top" aria-label="FILIAL RATE"><img src="logo.webp" alt="FILIAL RATE" width="565" height="250"></a>
+  <nav class="nav">
+    <a href="#game" data-i="nav.game">Игра</a><a href="#totems" data-i="nav.totems">Тотемы</a><a href="#shots" data-i="nav.shots">Скриншоты</a><a href="#live" data-i="nav.live">Трансляции</a><a href="#progress" data-i="nav.ach">Прогресс</a><a href="#news" data-i="nav.news">Новости</a><a href="#rules" data-i="nav.rules">Правила</a><a href="#download" data-i="nav.dl">Скачать</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button data-l="ru">RU</button><button data-l="en">EN</button><button data-l="ko">KO</button></div>
+</div></header>
+
+<style>
+.poster{position:relative;background:#000;border-bottom:2px solid var(--gold2)}
+.poster .stage{position:relative;max-width:1920px;margin:0 auto;aspect-ratio:1672/941;container-type:inline-size}
+.lb2{position:absolute;text-align:center;font:700 1cqw "Exo 2","Noto Sans KR",sans-serif;color:var(--gold);text-shadow:0 1px 3px #000;pointer-events:none;white-space:nowrap}
+.plaque{position:absolute;left:34.7%;top:50.8%;width:30.6%;text-align:center;font:3.1cqw/1 "Russo One",sans-serif;color:var(--gold);text-shadow:0 2px 0 #3d2a05,0 0 18px rgba(242,193,78,.4);pointer-events:none}
+.hs.top-r::after{display:none}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs{position:absolute;display:block;border-radius:14px;background:transparent;border:0;cursor:pointer;transition:box-shadow .2s,background .2s}
+.hs:hover,.hs:focus-visible{background:rgba(242,193,78,.14);box-shadow:0 0 0 2px var(--gold),0 0 26px rgba(242,193,78,.55)}
+.hs::after{content:attr(data-t);position:absolute;left:50%;bottom:108%;transform:translateX(-50%);white-space:nowrap;background:rgba(8,9,10,.92);color:var(--gold);border:1px solid var(--gold2);border-radius:8px;padding:5px 10px;font:600 14px "Exo 2","Noto Sans KR",sans-serif;opacity:0;pointer-events:none;transition:opacity .15s}
+.hs:hover::after,.hs:focus-visible::after{opacity:1}
+.hs.top-r::after{bottom:auto;top:108%}
+.lpop{position:absolute;right:4.2%;top:14%;display:none;flex-direction:column;background:rgba(8,9,10,.95);border:2px solid var(--gold2);border-radius:12px;overflow:hidden;z-index:5}
+.lpop.on{display:flex}
+.lpop button{background:none;border:0;color:var(--ink);font:600 16px "Exo 2","Noto Sans KR",sans-serif;padding:12px 22px;min-height:44px;text-align:left;cursor:pointer}
+.lpop button:hover,.lpop button[aria-pressed=true]{background:var(--gold);color:#1d1403}
+.mnav{display:none}
+@media(max-width:760px){.poster .stage{aspect-ratio:1000/400}.poster img{object-position:center top}.hs,.lb2,.plaque{display:none}
+ .mnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px max(4vw,12px);background:#0b0d0c}
+ .mnav a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:1px solid var(--gold2);border-radius:10px;color:var(--ink);text-decoration:none;font:600 12px "Exo 2","Noto Sans KR",sans-serif;text-align:center;min-height:56px}
+ .mnav svg{width:26px;height:26px;fill:var(--gold)}}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.intro h1{font-size:clamp(46px,7vw,84px);color:var(--gold);text-shadow:0 3px 0 #3d2a05,0 0 30px rgba(242,193,78,.3)}
+.intro .tag{font-size:clamp(18px,2vw,22px);margin:16px 0 0;max-width:34ch}
+.badge{display:inline-block;margin-top:18px;padding:6px 12px;border:1px solid var(--g);border-radius:999px;color:var(--g);font-weight:700;font-size:14px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;color:var(--dim);font-size:15px}
+.facts b{color:var(--ink)}
+.intro .pic{border-radius:16px;overflow:hidden;border:2px solid var(--gold2);box-shadow:0 0 50px rgba(0,0,0,.6)}
+.intro .pic img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:820px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="poster" id="top" aria-label="FILIAL RATE">
+  <div class="stage">
+    <picture><source media="(max-width:760px)" srcset="home_m.webp"><img src="home.webp" alt="FILIAL RATE" width="1920" height="1081"></picture>
+    <a class="hs " data-i-t="nav.live" href="#live" style="left:8.55%;top:60%;width:12.9%;height:13.2%"></a>
+    <span class="lb2" data-i="nav.live" style="left:8.55%;top:69.2%;width:12.9%;font-size:1.05cqw">Трансляции</span>
+    <a class="hs " data-i-t="nav.news" href="#news" style="left:22.5%;top:60%;width:12.9%;height:13.2%"></a>
+    <span class="lb2" data-i="nav.news" style="left:22.5%;top:69.2%;width:12.9%;font-size:1.05cqw">Новости</span>
+    <a class="hs " data-i-t="nav.ach" href="#progress" style="left:36.5%;top:60%;width:12.9%;height:13.2%"></a>
+    <span class="lb2" data-i="nav.ach" style="left:36.5%;top:69.2%;width:12.9%;font-size:1.05cqw">Прогресс</span>
+    <a class="hs " data-i-t="nav.dl" href="#download" style="left:50.5%;top:60%;width:12.9%;height:13.2%"></a>
+    <span class="lb2" data-i="nav.dl" style="left:50.5%;top:69.2%;width:12.9%;font-size:1.05cqw">Скачать</span>
+    <a class="hs dl-apk" data-i-t="btn.apk" href="#download" style="left:64.6%;top:60%;width:12.9%;height:13.2%"></a>
+    <span class="lb2"  style="left:64.6%;top:69.2%;width:12.9%;font-size:1.05cqw">Android</span>
+    <a class="hs dl-win" data-i-t="btn.win" href="#download" style="left:78.6%;top:60%;width:12.9%;height:13.2%"></a>
+    <span class="lb2"  style="left:78.6%;top:69.2%;width:12.9%;font-size:1.05cqw">Windows</span>
+    <a class="hs " data-i-t="nav.game" href="#game" style="left:10.3%;top:78.7%;width:49.9%;height:16.4%"></a>
+    <span class="lb2" data-i="nav.game" style="left:10.3%;top:76.9%;width:49.9%;font-size:1.2cqw">Об игре</span>
+    <a class="hs " data-i-t="nav.shots" href="#shots" style="left:62.1%;top:78.7%;width:27.9%;height:16.4%"></a>
+    <span class="lb2" data-i="nav.shots" style="left:62.1%;top:76.9%;width:27.9%;font-size:1.2cqw">Скриншоты</span>
+    <span class="plaque">FILIAL RATE</span>
+    <button class="hs top-r" id="globe" data-i-t="nav.lang" aria-label="Language" style="left:9.9%;top:1.4%;width:5%;height:4.6%"></button>
+    <a class="hs top-r" data-i-t="nav.dl" href="#download" style="left:89.5%;top:1.4%;width:4.6%;height:4.6%"></a>
+    <div class="lpop" id="lpop" style="left:10%;right:auto;top:7%"><button data-l="ru">Русский</button><button data-l="en">English</button><button data-l="ko">한국어</button></div>
+  </div>
+  <nav class="mnav" aria-label="menu">
+    <a href="#download"><svg viewBox="0 0 24 24"><path d="M12 3v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3zM4 19h16v2H4z"/></svg><span data-i="nav.dl">Скачать</span></a>
+    <a href="#live"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.9 3.1z"/></svg><span data-i="nav.live">Трансляции</span></a>
+    <a href="#news"><svg viewBox="0 0 24 24"><path d="M4 4h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zm3 3v3h7V7zm0 5v2h7v-2zm10-5h3v11a1 1 0 0 1-2 0z"/></svg><span data-i="nav.news">Новости</span></a>
+    <a href="#progress"><svg viewBox="0 0 24 24"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zM6 7v1a2 2 0 0 0 1 1.7V7zm12 0h-1v2.7A2 2 0 0 0 18 8z"/></svg><span data-i="nav.ach">Прогресс</span></a>
+  </nav>
+</section>
+<section class="intro band"><div class="wrap">
+  <div>
+    <h1>FILIAL RATE</h1>
+    <p class="tag" data-i="hero.tag">Стратегия в реальном времени: четыре армии, двенадцать тотемов восточного календаря и одна планета, которую нужно удержать.</p>
+    <span class="badge" data-i="hero.badge">Бесплатная бета 0.9.2 · Windows и Android</span>
+    <div class="ctas">
+      <a class="btn dl-win" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.3L21 21.2V12.6h-9.6zm0-15.6v7.4H21V2.8z"/></svg><span data-i="btn.win">Скачать для Windows</span></a>
+      <a class="btn dl-apk" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 9.2 19.3 6a.4.4 0 0 0-.7-.4l-1.9 3.2A10.6 10.6 0 0 0 12 7.8c-1.7 0-3.3.4-4.7 1L5.4 5.6a.4.4 0 0 0-.7.4l1.8 3.2A9 9 0 0 0 2 16.4h20a9 9 0 0 0-4.5-7.2zM7.3 13.6a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm9.4 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg><span data-i="btn.apk">Скачать для Android</span></a>
+    </div>
+    <ul class="facts"><li data-i="fact.1"><b>4</b> армии в матче</li><li data-i="fact.2"><b>12</b> тотемов</li><li data-i="fact.3"><b>18</b> карт</li><li data-i="fact.4"><b>3</b> языка</li></ul>
+  </div>
+  <div class="pic"><img src="shot_base.webp" alt="" width="1600" height="900"></div>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:34px}
+.feat article{padding:22px}
+.feat h3{font-size:21px;color:var(--g);margin-bottom:8px}
+.feat p{margin:0;color:var(--dim)}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin-top:30px}
+.units figure{margin:0;padding:10px 10px 12px;text-align:center}
+.units img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#292e38}
+.units figcaption{margin-top:8px;font-weight:700}
+.units small{display:block;color:var(--dim);font-weight:400}
+</style>
+<section class="band" id="game"><div class="wrap">
+  <h2 data-i="game.h">Командуй армией зверей</h2>
+  <p class="lead" data-i="game.lead">Четыре командира начинают в углах карты. Добывай камень и газ, строй базу, открывай новые войска и решай, с кем заключить союз, а кого стереть с карты. Длину матча выбираешь сам, от 10 минут, а соперники — сильный ИИ.</p>
+  <div class="feat">
+    <article class="frame"><h3 data-i="f1.h">Экономика и база</h3><p data-i="f1.p">Камень и газ, конвейеры, бункеры и ПВО. Главное здание держит всю армию: потеряешь его — проиграешь.</p></article>
+    <article class="frame"><h3 data-i="f2.h">Семь родов войск</h3><p data-i="f2.p">Солдаты, роботы, танки, самолёты, бункеры, ПВО и главное здание. Звери-версии открываются с уровнем.</p></article>
+    <article class="frame"><h3 data-i="f3.h">Туман войны и скан</h3><p data-i="f3.p">Враг виден только рядом с твоими войсками. Скан базы на несколько секунд открывает всю карту.</p></article>
+    <article class="frame"><h3 data-i="f4.h">Дипломатия</h3><p data-i="f4.p">Союз, нейтралитет или война с каждым из трёх соперников — в любой момент матча.</p></article>
+    <article class="frame"><h3 data-i="f5.h">Тотемный путь</h3><p data-i="f5.p">Очки развития за матчи поднимают уровень аккаунта до 12. С 7-го уровня ты выбираешь тотем по году рождения.</p></article>
+    <article class="frame"><h3 data-i="f6.h">ПК и телефон</h3><p data-i="f6.p">Мышь и клавиатура на ПК, касания на телефоне: перетаскивание, щипок для зума, двойной тап для приказа.</p></article>
+  </div>
+  <div class="units">
+    <figure class="frame"><img src="unit_soldier.webp" alt="" loading="lazy" width="512" height="384"><figcaption data-i="u.1">Солдат<small>с 1 уровня</small></figcaption></figure>
+    <figure class="frame"><img src="unit_robot.webp" alt="" loading="lazy" width="512" height="384"><figcaption data-i="u.2">Робот<small>шагающая броня</small></figcaption></figure>
+    <figure class="frame"><img src="unit_tank.webp" alt="" loading="lazy" width="512" height="384"><figcaption data-i="u.3">Танк<small>главная ударная сила</small></figcaption></figure>
+    <figure class="frame"><img src="unit_plane.webp" alt="" loading="lazy" width="512" height="384"><figcaption data-i="u.4">Самолёт<small>перелетает воду и горы</small></figcaption></figure>
+    <figure class="frame"><img src="unit_beast_tiger.webp" alt="" loading="lazy" width="512" height="384"><figcaption data-i="u.5">Солдат-Зверь<small>с 7 уровня</small></figcaption></figure>
+    <figure class="frame"><img src="unit_plane_dragon.webp" alt="" loading="lazy" width="512" height="384"><figcaption data-i="u.6">Самолёт Дракона<small>с 10 уровня</small></figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+#totems{background:linear-gradient(180deg,var(--bg),var(--bg2) 30%,var(--bg))}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin-top:30px;scrollbar-color:var(--gold2) transparent}
+.rail figure{flex:0 0 clamp(210px,24vw,270px);scroll-snap-align:start;margin:0;padding:10px}
+.rail img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#292e38}
+.rail figcaption{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font:18px "Russo One","Black Han Sans",sans-serif;color:var(--gold)}
+.rail figcaption span{font:600 13px "Exo 2",sans-serif;color:var(--dim)}
+.rbtn{display:flex;gap:10px;justify-content:flex-end;margin-top:-8px}
+.rbtn button{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold2);background:var(--panel);color:var(--gold);font-size:22px;cursor:pointer}
+</style>
+<section class="band" id="totems"><div class="wrap">
+  <h2 data-i="tot.h">12 тотемов — 12 премиум-танков</h2>
+  <p class="lead" data-i="tot.lead">У каждого знака восточного календаря своя планета и свои звери-войска. Премиум-танк тотема — корпус, поворотная башня и задняя ПВО в одной машине, с характеристиками Танка-Зверя своего тотема.</p>
+  <div class="rail" id="rail" tabindex="0"></div>
+  <div class="rbtn"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:30px}
+.gal button{grid-column:span 4;padding:0;border:2px solid var(--gold2);border-radius:12px;overflow:hidden;cursor:zoom-in;background:#000}
+.gal button:nth-child(1),.gal button:nth-child(2){grid-column:span 6}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .3s}
+.gal button:hover img{transform:scale(1.04)}
+@media(max-width:700px){.gal button,.gal button:nth-child(-n+2){grid-column:span 12}}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}.lb img{max-height:92vh;border:2px solid var(--gold2);border-radius:10px}
+.lb button{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--panel);color:var(--gold);font-size:24px;cursor:pointer}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.maps article{padding:20px}.maps h3{font-size:20px;color:var(--g);margin-bottom:6px}.maps p{margin:0;color:var(--dim)}
+</style>
+<section class="band" id="shots"><div class="wrap">
+  <h2 data-i="sh.h">Скриншоты</h2>
+  <p class="lead" data-i="sh.lead">Кадры из беты 0.9.2. Нажми на кадр, чтобы открыть его крупно.</p>
+  <div class="gal" id="gal"></div>
+  <div class="maps">
+    <article class="frame"><h3 data-i="m1.h">6 классических карт</h3><p data-i="m1.p">Уровни 1–7: перекрёсток рек, острова с четырьмя мостами, горы с узкими проходами и другие поля боя.</p></article>
+    <article class="frame"><h3 data-i="m2.h">12 планет зодиака</h3><p data-i="m2.p">С 8 уровня — родина каждого тотема: красные каньоны Быка, исполинский лес Кролика, золотые острова Петуха, ледяная тундра Волка…</p></article>
+  </div>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""><button aria-label="Close">×</button></div>
+
+<style>
+#live{background:var(--bg2)}
+.yt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+.yt .vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:2px solid var(--gold2);background:#000}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt aside{padding:22px}.yt aside p{color:var(--dim);margin:8px 0 18px}
+@media(max-width:820px){.yt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="live"><div class="wrap">
+  <h2 data-i="yt.h">Трансляции и видео</h2>
+  <div class="yt">
+    <div class="vid"><iframe src="https://www.youtube.com/embed/videoseries?list=UUi7pZs9q1mKJSFZ-eoCh6nw" title="FILIAL RATE — YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <aside class="frame">
+      <h3 data-i="yt.h3" style="color:var(--gold);font-size:22px">Матчи ИИ против ИИ в прямом эфире</h3>
+      <p data-i="yt.p">На канале идут трансляции полных матчей: четыре армии сражаются без участия человека. Так мы проверяем баланс перед каждой версией.</p>
+      <a class="btn" href="https://www.youtube.com/@lorion-vf4xb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.9 3.1z"/></svg><span data-i="yt.btn">Канал на YouTube</span></a>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+.log{margin-top:30px;display:grid;gap:16px}
+.log article{padding:20px 22px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 22px}
+.log .v{font:24px "Russo One",sans-serif;color:var(--gold);white-space:nowrap}
+.log time{display:block;font-size:14px;color:var(--dim)}
+.log ul{margin:0;padding-left:20px}.log li{margin:3px 0}
+@media(max-width:600px){.log article{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="news"><div class="wrap">
+  <h2 data-i="news.h">Новости и изменения</h2>
+  <div class="log" id="log"></div>
+</div></section>
+
+<style>
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:30px}
+.lv article{padding:18px;text-align:center}.lv b{display:block;font:36px "Russo One",sans-serif;color:var(--gold)}.lv span{color:var(--dim);font-size:15px}.lv h3{font-size:17px;color:var(--g);margin:6px 0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:26px}
+.rules article{padding:22px}.rules h3{font-size:20px;color:var(--g);margin-bottom:8px}.rules p{margin:0;color:var(--dim)}
+</style>
+<section class="band" id="progress" style="background:var(--bg2)"><div class="wrap">
+  <h2 data-i="pr.h">Достижения и прогресс</h2>
+  <p class="lead" data-i="pr.lead">Очки развития за матчи поднимают уровень аккаунта. Каждый уровень открывает новую часть армии зверей. Путь до 12 уровня рассчитан на 3–4 месяца обычной игры.</p>
+  <div class="lv">
+    <article class="frame"><b>7</b><h3 data-i="l7.h">Солдаты-звери</h3><span data-i="l7.p">выбор тотема по году рождения</span></article>
+    <article class="frame"><b>8</b><h3 data-i="l8.h">Роботы и планеты</h3><span data-i="l8.p">12 карт-планет</span></article>
+    <article class="frame"><b>9</b><h3 data-i="l9.h">Танки</h3><span data-i="l9.p">премиум-танки тотемов</span></article>
+    <article class="frame"><b>10</b><h3 data-i="l10.h">Самолёты</h3><span data-i="l10.p">авиация тотема</span></article>
+    <article class="frame"><b>11</b><h3 data-i="l11.h">Бункеры и ПВО</h3><span data-i="l11.p">защита базы</span></article>
+    <article class="frame"><b>12</b><h3 data-i="l12.h">Главное здание</h3><span data-i="l12.p">крепость тотема, лимит 36</span></article>
+  </div>
+</div></section>
+<section class="band" id="rules"><div class="wrap">
+  <h2 data-i="ru.h">Правила беты</h2>
+  <div class="rules">
+    <article class="frame"><h3 data-i="ru1.h">Демо-версия</h3><p data-i="ru1.p">Бета бесплатна и работает 90 дней с первого запуска. Покупки в демо оплачиваются очками опыта, а не деньгами.</p></article>
+    <article class="frame"><h3 data-i="ru2.h">Данные игрока</h3><p data-i="ru2.p">Профиль и настройки хранятся на твоём устройстве. Онлайн-аккаунтов и мультиплеера в бете нет.</p></article>
+    <article class="frame"><h3 data-i="ru3.h">Обратная связь</h3><p data-i="ru3.p">Нашёл ошибку? Напиши в комментариях на YouTube-канале и приложи скриншот. Полная политика конфиденциальности появится до выхода в магазинах.</p></article>
+  </div>
+</div></section>
+
+<style>
+#download{background:radial-gradient(900px 400px at 50% 0,rgba(70,240,106,.18),transparent 70%),var(--bg)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:30px}
+.dl article{padding:26px;display:flex;flex-direction:column;gap:14px}
+.dl h3{font-size:28px;color:var(--gold)}
+.dl dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
+.dl dt{color:var(--dim)}.dl dd{margin:0;font-weight:600}
+.dl ol{margin:0;padding-left:20px;color:var(--dim)}
+.dl .btn{align-self:flex-start;margin-top:auto}
+.note{margin-top:22px;color:var(--dim);font-size:15px}
+</style>
+<section class="band" id="download"><div class="wrap">
+  <h2 data-i="dl.h">Скачать бесплатную бету</h2>
+  <p class="lead" data-i="dl.lead">Версия 0.9.2. Бесплатно, без регистрации и рекламы. Демо работает 90 дней с первого запуска.</p>
+  <div class="dl">
+    <article class="frame">
+      <h3>Windows</h3>
+      <dl><dt data-i="dl.size">Размер</dt><dd>ZIP · 463 MB</dd><dt data-i="dl.sys">Система</dt><dd data-i="dl.winsys">Windows 10/11, 64-бит, DirectX 11</dd></dl>
+      <ol><li data-i="dl.w1">Распакуй архив в любую папку.</li><li data-i="dl.w2">Запусти «FILIAL RATE.exe».</li><li data-i="dl.w3">Если появится окно «Система Windows защитила ваш компьютер», нажми «Подробнее» → «Выполнить в любом случае».</li></ol>
+      <a class="btn dl-win" href="#download"><span data-i="btn.win">Скачать для Windows</span></a>
+    </article>
+    <article class="frame">
+      <h3>Android</h3>
+      <dl><dt data-i="dl.size">Размер</dt><dd>APK · 420 MB</dd><dt data-i="dl.sys">Система</dt><dd data-i="dl.apksys">Android, 64-бит · лучше флагман</dd></dl>
+      <ol><li data-i="dl.a1">Скачай APK на телефон.</li><li data-i="dl.a2">Разреши установку из этого источника, когда телефон спросит.</li><li data-i="dl.a3">Новая версия ставится поверх старой — прогресс сохраняется.</li></ol>
+      <a class="btn dl-apk" href="#download"><span data-i="btn.apk">Скачать для Android</span></a>
+    </article>
+  </div>
+  <p class="note" data-i="dl.note">Файлы размещены на itch.io. Google Play и App Store — позже.</p>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer img{height:40px;width:auto}
+</style>
+<footer><div class="wrap">
+  <img src="logo.webp" alt="FILIAL RATE" width="565" height="250">
+  <span>© 2026 FILIAL RATE · <span data-i="foot">Все права защищены.</span></span>
+  <a href="https://www.youtube.com/@lorion-vf4xb" target="_blank" rel="noopener">YouTube</a>
+  <a href="https://filial-rate.itch.io/filial-rate" target="_blank" rel="noopener">itch.io</a>
+  <a href="mailto:filialrate.official@gmail.com">filialrate.official@gmail.com</a>
+</div></footer>
+
+<script>
+{
+/* ===== download links: fill in when the itch.io page is ready ===== */
+const LINKS={win:"https://filial-rate.itch.io/filial-rate",apk:"https://filial-rate.itch.io/filial-rate"};
+
+const TOTEMS=[["rat","Крыса","Rat","쥐"],["ox","Бык","Ox","소"],["tiger","Тигр","Tiger","호랑이"],["rabbit","Кролик","Rabbit","토끼"],["dragon","Дракон","Dragon","용"],["snake","Змея","Snake","뱀"],["horse","Лошадь","Horse","말"],["goat","Коза","Goat","양"],["monkey","Обезьяна","Monkey","원숭이"],["rooster","Петух","Rooster","닭"],["dog","Волк","Wolf","늑대"],["boar","Кабан","Boar","멧돼지"]];
+const SHOTS=["shot_islands","shot_duel","shot_jet","shot_robots","shot_rivers","shot_red","shot_base","shot_desert"];
+const LOG=[
+ ["0.9.2","2026-12-08",{ru:["Двойной тап по земле отправляет выбранные войска, на земле вспыхивает зелёный круг","Карты с водой (Острова и др.) снова показывают сушу на Android","Убраны белые полосы на экране телефона","Одиночный тап по пустой земле снимает выделение"],en:["Double tap on the ground sends the selected units, with a green ring on the ground","Water maps (Islands and others) show their land on Android again","Removed the white stripes on phone screens","A single tap on empty ground clears the selection"],ko:["땅을 두 번 탭하면 선택한 유닛이 이동하고 초록색 원이 표시됩니다","물이 있는 지도(군도 등)에서 안드로이드 지형이 다시 보입니다","휴대폰 화면의 흰 줄무늬 제거","빈 땅을 한 번 탭하면 선택이 해제됩니다"]}],
+ ["0.9.1","2026-12-08",{ru:["Управление касаниями: камера двумя пальцами, щипок для зума","Интерфейс телефона увеличен под размер экрана","Исправлены парящие камни, болото в центре «Перекрёстка» и вид от третьего лица (V)","Новое окно классических карт"],en:["Touch controls: two-finger camera, pinch to zoom","The phone interface scales to the screen","Fixed floating rocks, the swamp in the centre of Crossroads and the third-person view (V)","New classic maps window"],ko:["터치 조작: 두 손가락 카메라 이동, 핀치 줌","휴대폰 화면 크기에 맞춘 인터페이스 확대","떠 있는 바위, 교차로 중앙 늪지, 3인칭 시점(V) 수정","새 클래식 지도 창"]}],
+ ["0.9.0","2026-12-07",{ru:["Первая открытая бета: Windows и Android","Четыре уровня графики, включая «Ультра» для флагманов","Меню и интерфейс на русском, английском и корейском","Новая заставка и иконка игры"],en:["First open beta: Windows and Android","Four graphics levels, including Ultra for flagship phones","Menus and interface in Russian, English and Korean","New splash screen and game icon"],ko:["첫 오픈 베타: Windows 및 Android","플래그십 기기용 울트라를 포함한 4단계 그래픽","러시아어·영어·한국어 메뉴와 인터페이스","새 스플래시 화면과 게임 아이콘"]}]
+];
+const T={
+en:{"nav.ach":"Progress","nav.rules":"Rules","nav.lang":"Language","nav.yt":"YouTube channel",
+"pr.h":"Achievements and progress","pr.lead":"Development points from matches raise your account level. Each level opens a new part of the beast army. The way to level 12 takes about 3–4 months of normal play.",
+"l7.h":"Beast Soldiers","l7.p":"choose your totem by birth year","l8.h":"Robots and planets","l8.p":"12 planet maps","l9.h":"Tanks","l9.p":"premium totem tanks","l10.h":"Planes","l10.p":"your totem's air force","l11.h":"Bunkers and AA","l11.p":"base defence","l12.h":"Main Building","l12.p":"totem fortress, limit 36",
+"ru.h":"Beta rules","ru1.h":"Demo version","ru1.p":"The beta is free and runs for 90 days from the first launch. Purchases in the demo are paid with experience points, not money.","ru2.h":"Player data","ru2.p":"Your profile and settings are stored on your device. There are no online accounts or multiplayer in the beta.","ru3.h":"Feedback","ru3.p":"Found a bug? Write in the comments on the YouTube channel and attach a screenshot. A full privacy policy will appear before the store release.","nav.game":"Game","nav.totems":"Totems","nav.shots":"Screenshots","nav.live":"Streams","nav.news":"News","nav.dl":"Download",
+"hero.tag":"Real-time strategy: four armies, twelve totems of the Eastern calendar and one planet to hold.","hero.badge":"Free beta 0.9.2 · Windows and Android","btn.win":"Download for Windows","btn.apk":"Download for Android",
+"fact.1":"<b>4</b> armies per match","fact.2":"<b>12</b> totems","fact.3":"<b>18</b> maps","fact.4":"<b>3</b> languages",
+"game.h":"Command an army of beasts","game.lead":"Four commanders start in the corners of the map. Mine stone and gas, build your base, unlock new troops and decide whom to ally with and whom to wipe off the map. You choose the match length, from 10 minutes; the rivals are a strong AI.",
+"f1.h":"Economy and base","f1.p":"Stone and gas, conveyors, bunkers and AA. The Main Building holds your whole army: lose it and you lose.",
+"f2.h":"Seven troop types","f2.p":"Soldiers, robots, tanks, planes, bunkers, AA and the Main Building. Beast versions unlock as you level up.",
+"f3.h":"Fog of war and scan","f3.p":"Enemies are visible only near your troops. A base scan reveals the whole map for a few seconds.",
+"f4.h":"Diplomacy","f4.p":"Alliance, neutrality or war with each of the three rivals, at any moment of the match.",
+"f5.h":"Totem Path","f5.p":"Development points from matches raise your account up to level 12. From level 7 you choose your totem by birth year.",
+"f6.h":"PC and phone","f6.p":"Mouse and keyboard on PC, touch on phones: drag, pinch to zoom, double tap to give orders.",
+"u.1":"Soldier<small>from level 1</small>","u.2":"Robot<small>walking armour</small>","u.3":"Tank<small>the main strike force</small>","u.4":"Plane<small>flies over water and mountains</small>","u.5":"Beast Soldier<small>from level 7</small>","u.6":"Dragon Plane<small>from level 10</small>",
+"tot.h":"12 totems — 12 premium tanks","tot.lead":"Every sign of the Eastern calendar has its own planet and its own beast troops. A totem's premium tank is hull, turning turret and rear AA in one machine, with the stats of its totem's Beast Tank.",
+"sh.h":"Screenshots","sh.lead":"Shots from beta 0.9.2. Tap a shot to open it large.",
+"m1.h":"6 classic maps","m1.p":"Levels 1–7: the river crossing, islands with four bridges, mountains with narrow passes and other battlefields.",
+"m2.h":"12 zodiac planets","m2.p":"From level 8, the home of every totem: the Ox's red canyons, the Rabbit's giant forest, the Rooster's golden islands, the Wolf's ice tundra…",
+"yt.h":"Streams and videos","yt.h3":"AI vs AI matches live","yt.p":"The channel streams full matches: four armies fight with no human player. This is how we check the balance before every version.","yt.btn":"YouTube channel",
+"news.h":"News and changes","dl.h":"Download the free beta","dl.lead":"Version 0.9.2. Free, no sign-up, no ads. The demo runs for 90 days from the first launch.",
+"dl.size":"Size","dl.sys":"System","dl.winsys":"Windows 10/11, 64-bit, DirectX 11","dl.apksys":"Android, 64-bit · a flagship is best",
+"dl.w1":"Unzip the archive to any folder.","dl.w2":"Run “FILIAL RATE.exe”.","dl.w3":"If Windows says “Windows protected your PC”, click “More info” → “Run anyway”.",
+"dl.a1":"Download the APK to your phone.","dl.a2":"Allow installs from this source when the phone asks.","dl.a3":"A new version installs over the old one; progress is kept.",
+"dl.note":"The files are hosted on itch.io. Google Play and the App Store come later.","foot":"All rights reserved.","soon":"Coming soon"},
+ko:{"nav.ach":"성장","nav.rules":"규칙","nav.lang":"언어","nav.yt":"YouTube 채널",
+"pr.h":"업적과 성장","pr.lead":"경기에서 얻는 성장 포인트가 계정 레벨을 올립니다. 레벨마다 야수 군단의 새로운 병과가 열립니다. 12레벨까지는 일반적인 플레이로 약 3–4개월이 걸립니다.",
+"l7.h":"야수 병사","l7.p":"출생 연도로 토템 선택","l8.h":"로봇과 행성","l8.p":"행성 지도 12개","l9.h":"탱크","l9.p":"토템 프리미엄 탱크","l10.h":"비행기","l10.p":"토템 공군","l11.h":"벙커와 대공포","l11.p":"기지 방어","l12.h":"본부","l12.p":"토템 요새, 한도 36",
+"ru.h":"베타 규칙","ru1.h":"데모 버전","ru1.p":"베타는 무료이며 첫 실행부터 90일간 이용할 수 있습니다. 데모의 구매는 돈이 아니라 경험치로 결제합니다.","ru2.h":"플레이어 데이터","ru2.p":"프로필과 설정은 기기에 저장됩니다. 베타에는 온라인 계정과 멀티플레이가 없습니다.","ru3.h":"피드백","ru3.p":"오류를 발견하셨나요? YouTube 채널 댓글에 스크린샷과 함께 남겨 주세요. 전체 개인정보 처리방침은 스토어 출시 전에 공개됩니다.","nav.game":"게임","nav.totems":"토템","nav.shots":"스크린샷","nav.live":"방송","nav.news":"소식","nav.dl":"다운로드",
+"hero.tag":"실시간 전략: 네 개의 군대, 십이지 토템, 그리고 지켜내야 할 하나의 행성.","hero.badge":"무료 베타 0.9.2 · Windows 및 Android","btn.win":"Windows용 다운로드","btn.apk":"Android용 다운로드",
+"fact.1":"경기당 <b>4</b>개 군대","fact.2":"<b>12</b> 토템","fact.3":"<b>18</b>개 지도","fact.4":"<b>3</b>개 언어",
+"game.h":"야수 군단을 지휘하라","game.lead":"네 명의 지휘관이 지도의 네 모서리에서 시작합니다. 돌과 가스를 채취하고 기지를 세우고 새로운 병력을 해금하며, 누구와 동맹을 맺고 누구를 지도에서 지울지 결정하세요. 경기 시간은 10분부터 직접 정할 수 있으며, 상대는 강력한 AI입니다.",
+"f1.h":"경제와 기지","f1.p":"돌과 가스, 컨베이어, 벙커와 대공포. 본부가 모든 병력을 지탱합니다. 본부를 잃으면 패배합니다.",
+"f2.h":"일곱 가지 병과","f2.p":"병사, 로봇, 탱크, 비행기, 벙커, 대공포, 본부. 레벨이 오르면 야수 버전이 해금됩니다.",
+"f3.h":"전장의 안개와 스캔","f3.p":"적은 아군 근처에서만 보입니다. 기지 스캔은 몇 초 동안 지도 전체를 드러냅니다.",
+"f4.h":"외교","f4.p":"세 명의 경쟁자 각각과 동맹, 중립, 전쟁을 경기 중 언제든 선택할 수 있습니다.",
+"f5.h":"토템의 길","f5.p":"경기에서 얻은 성장 포인트로 계정 레벨을 12까지 올립니다. 레벨 7부터 출생 연도로 토템을 선택합니다.",
+"f6.h":"PC와 휴대폰","f6.p":"PC는 마우스와 키보드, 휴대폰은 터치: 드래그, 핀치 줌, 두 번 탭으로 명령.",
+"u.1":"병사<small>레벨 1부터</small>","u.2":"로봇<small>보행 장갑</small>","u.3":"탱크<small>주력 타격 부대</small>","u.4":"비행기<small>물과 산을 넘어 비행</small>","u.5":"야수 병사<small>레벨 7부터</small>","u.6":"용 비행기<small>레벨 10부터</small>",
+"tot.h":"12 토템 — 12 프리미엄 탱크","tot.lead":"십이지의 각 띠는 고유한 행성과 야수 병력을 가집니다. 토템 프리미엄 탱크는 차체, 회전 포탑, 후방 대공포를 하나로 합친 기체로, 소속 토템 야수 탱크의 능력치를 갖습니다.",
+"sh.h":"스크린샷","sh.lead":"베타 0.9.2 화면입니다. 이미지를 누르면 크게 볼 수 있습니다.",
+"m1.h":"클래식 지도 6개","m1.p":"레벨 1–7: 강의 교차로, 다리 네 개의 군도, 좁은 통로의 산악 지대 등.",
+"m2.h":"십이지 행성 12개","m2.p":"레벨 8부터 각 토템의 고향: 소의 붉은 협곡, 토끼의 거목의 숲, 닭의 황금 군도, 늑대의 얼음 툰드라…",
+"yt.h":"방송과 영상","yt.h3":"AI 대 AI 생방송 경기","yt.p":"채널에서 네 군대가 사람 없이 싸우는 전체 경기를 방송합니다. 매 버전 전에 이렇게 밸런스를 점검합니다.","yt.btn":"YouTube 채널",
+"news.h":"소식과 변경 사항","dl.h":"무료 베타 다운로드","dl.lead":"버전 0.9.2. 무료, 가입·광고 없음. 데모는 첫 실행부터 90일간 이용할 수 있습니다.",
+"dl.size":"크기","dl.sys":"시스템","dl.winsys":"Windows 10/11, 64비트, DirectX 11","dl.apksys":"Android, 64비트 · 플래그십 권장",
+"dl.w1":"압축 파일을 원하는 폴더에 풉니다.","dl.w2":"“FILIAL RATE.exe”를 실행합니다.","dl.w3":"“Windows의 PC 보호” 창이 뜨면 “추가 정보” → “실행”을 누르세요.",
+"dl.a1":"휴대폰에 APK를 다운로드합니다.","dl.a2":"휴대폰이 물으면 이 출처의 설치를 허용합니다.","dl.a3":"새 버전은 기존 버전 위에 설치되며 진행 상황이 유지됩니다.",
+"dl.note":"파일은 itch.io에서 제공됩니다. Google Play와 App Store는 추후 출시됩니다.","foot":"모든 권리 보유.","soon":"곧 공개"},
+ru:{"soon":"Скоро"}
+};
+const RU_T={'nav.dl':'Скачать','nav.live':'Трансляции','nav.news':'Новости','btn.apk':'Скачать для Android','btn.win':'Скачать для Windows','nav.ach':'Прогресс','nav.rules':'Правила','nav.lang':'Язык','nav.yt':'Канал на YouTube'};
+const RU={};document.querySelectorAll("[data-i]").forEach(e=>RU[e.dataset.i]=e.innerHTML);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+let lang="ru";
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;e.innerHTML=l==="ru"?RU[k]:(T[l][k]??RU[k])});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  const li=l==="ru"?1:l==="en"?2:3;
+  document.getElementById("rail").innerHTML=TOTEMS.map((t,i)=>`<figure class="frame"><img src="tank_${t[0]}.webp" alt="${esc(t[li])}" loading="lazy" width="512" height="384"><figcaption>${esc(t[li])}<span>${i+1} / 12</span></figcaption></figure>`).join("");
+  document.getElementById("log").innerHTML=LOG.map(([v,d,n])=>`<article class="frame"><div><div class="v">${v}</div><time datetime="${d}">${new Date(d+"T12:00:00").toLocaleDateString(l==="ko"?"ko-KR":l==="en"?"en-GB":"ru-RU",{day:"numeric",month:"long",year:"numeric"})}</time></div><ul>${n[l].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
+  document.querySelectorAll('[data-i-t]').forEach(e=>{const k=e.dataset.iT;e.dataset.t=(lang==='ru'?RU_T[k]:(T[lang][k]??RU_T[k]))||'';e.setAttribute('aria-label',e.dataset.t)});
+  document.querySelectorAll('.lpop button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  links();
+  try{localStorage.setItem("fr_lang",l)}catch(e){}
+}
+function links(){
+  const soon=lang==="ru"?T.ru.soon:T[lang].soon;
+  [["win",".dl-win"],["apk",".dl-apk"]].forEach(([k,sel])=>document.querySelectorAll(sel).forEach(a=>{
+    if(LINKS[k]){a.href=LINKS[k];a.target="_blank";a.rel="noopener";a.classList.remove("off");a.removeAttribute("title")}
+    else{a.href="#download";a.classList.add("off");a.title=soon}
+  }));
+}
+document.querySelectorAll(".lang button,.lpop button").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.l);lpop.classList.remove("on")}));
+const lpop=document.getElementById("lpop");
+document.getElementById("globe").addEventListener("click",e=>{e.stopPropagation();lpop.classList.toggle("on")});
+document.addEventListener("click",e=>{if(!lpop.contains(e.target))lpop.classList.remove("on")});
+const tb=document.getElementById("topbar");
+new IntersectionObserver(([x])=>tb.classList.toggle("hide",x.isIntersecting),{threshold:.15}).observe(document.getElementById("top"));
+let saved=null;try{saved=localStorage.getItem("fr_lang")}catch(e){}
+const nav=(navigator.language||"en").slice(0,2);
+setLang(saved||(nav==="ru"||nav==="uk"||nav==="be"?"ru":nav==="ko"?"ko":"en"));
+
+const rail=document.getElementById("rail");
+const step=d=>rail.scrollBy({left:d*(rail.firstElementChild?.offsetWidth+16||260),behavior:"smooth"});
+document.getElementById("prev").addEventListener("click",()=>step(-1));
+document.getElementById("next").addEventListener("click",()=>step(1));
+rail.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+
+const gal=document.getElementById("gal"),lb=document.getElementById("lb"),lbi=lb.querySelector("img");
+gal.innerHTML=SHOTS.map(s=>`<button data-s="${s}" aria-label="Screenshot"><img src="${s}.webp" alt="" loading="lazy" width="1600" height="900"></button>`).join("");
+gal.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lbi.src=`${b.dataset.s}.webp`;lb.classList.add("on");lb.querySelector("button").focus()});
+const close=()=>lb.classList.remove("on");
+lb.addEventListener("click",e=>{if(e.target!==lbi)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+}
+</script>
+</body>
+</html>
