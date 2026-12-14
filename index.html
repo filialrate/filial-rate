@@ -128,7 +128,7 @@ h2{font-size:clamp(30px,4.2vw,46px);color:var(--gold);text-shadow:0 2px 0 #3d2a0
   <div>
     <h1>FILIAL RATE</h1>
     <p class="tag" data-i="hero.tag">Стратегия в реальном времени: четыре армии, двенадцать тотемов восточного календаря и одна планета, которую нужно удержать.</p>
-    <span class="badge" data-i="hero.badge">Бесплатная бета 0.9.2 · Windows и Android</span>
+    <span class="badge" data-i="hero.badge">Бесплатная бета 0.9.3 · Windows и Android</span>
     <div class="ctas">
       <a class="btn dl-win" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.3L21 21.2V12.6h-9.6zm0-15.6v7.4H21V2.8z"/></svg><span data-i="btn.win">Скачать для Windows</span></a>
       <a class="btn dl-apk" href="#download"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 9.2 19.3 6a.4.4 0 0 0-.7-.4l-1.9 3.2A10.6 10.6 0 0 0 12 7.8c-1.7 0-3.3.4-4.7 1L5.4 5.6a.4.4 0 0 0-.7.4l1.8 3.2A9 9 0 0 0 2 16.4h20a9 9 0 0 0-4.5-7.2zM7.3 13.6a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm9.4 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg><span data-i="btn.apk">Скачать для Android</span></a>
@@ -299,7 +299,7 @@ h2{font-size:clamp(30px,4.2vw,46px);color:var(--gold);text-shadow:0 2px 0 #3d2a0
 </style>
 <section class="band" id="download"><div class="wrap">
   <h2 data-i="dl.h">Скачать бесплатную бету</h2>
-  <p class="lead" data-i="dl.lead">Версия 0.9.2. Бесплатно, без регистрации и рекламы. Демо работает 90 дней с первого запуска.</p>
+  <p class="lead" data-i="dl.lead">Версия 0.9.3. Бесплатно, без регистрации и рекламы. Демо работает 90 дней с первого запуска.</p>
   <div class="dl">
     <article class="frame">
       <h3>Windows</h3>
@@ -315,6 +315,7 @@ h2{font-size:clamp(30px,4.2vw,46px);color:var(--gold);text-shadow:0 2px 0 #3d2a0
     </article>
   </div>
   <p class="note" data-i="dl.note">Файлы размещены на itch.io. Google Play и App Store — позже.</p>
+  <p class="note" data-i="dl.follow">Следи за сайтом и подписывайся на обновления: каждая новая версия появляется в разделе «Новости и изменения».</p>
 </div></section>
 
 <style>
@@ -339,6 +340,7 @@ const LINKS={win:"https://filial-rate.itch.io/filial-rate",apk:"https://filial-r
 const TOTEMS=[["rat","Крыса","Rat","쥐"],["ox","Бык","Ox","소"],["tiger","Тигр","Tiger","호랑이"],["rabbit","Кролик","Rabbit","토끼"],["dragon","Дракон","Dragon","용"],["snake","Змея","Snake","뱀"],["horse","Лошадь","Horse","말"],["goat","Коза","Goat","양"],["monkey","Обезьяна","Monkey","원숭이"],["rooster","Петух","Rooster","닭"],["dog","Волк","Wolf","늑대"],["boar","Кабан","Boar","멧돼지"]];
 const SHOTS=["shot_islands","shot_duel","shot_jet","shot_robots","shot_rivers","shot_red","shot_base","shot_desert"];
 const LOG=[
+ ["0.9.3","2026-12-14",{ru:["Исправлена отрисовка земли на Android: суша больше не выглядит затопленной водой","Исправлены парящие камни","Центральный круг карты очищен, оазисы больше не перекрывают проходы","Исправлена карта «Лабиринт»: восточная половина была недоступна","Аудит локализации: 0 смешанных языков в 22 окнах","Добавлено приветственное окно беты при первом запуске и отправка отчётов о сбоях","В окне «О игре» добавлен QR-код для скачивания игры","Обновлено лицензионное соглашение (EULA)"],en:["Fixed terrain rendering on Android (land no longer looks flooded with water)","Fixed floating rocks","Cleared the central circle and removed oases blocking paths","Fixed the \"Labyrinth\" map where the eastern half was unreachable","Localization audit: 0 mixed-language violations across 22 windows","Added first-launch Beta welcome popup with crash reporting","Added QR code in the \"About\" window to download the game","Updated EULA / License"],ko:["안드로이드 지형 렌더링 수정: 땅이 물에 잠긴 것처럼 보이지 않습니다","떠 있는 바위 수정","중앙 원형 지역을 정리하고 길을 막던 오아시스를 제거했습니다","'미궁' 지도 수정: 동쪽 절반에 도달할 수 없던 문제 해결","현지화 점검: 22개 창에서 혼합 언어 오류 0건","첫 실행 시 베타 환영 창과 오류 보고 기능 추가","'정보' 창에 게임 다운로드용 QR 코드 추가","EULA / 라이선스 업데이트"]}],
  ["0.9.2","2026-12-08",{ru:["Двойной тап по земле отправляет выбранные войска, на земле вспыхивает зелёный круг","Карты с водой (Острова и др.) снова показывают сушу на Android","Убраны белые полосы на экране телефона","Одиночный тап по пустой земле снимает выделение"],en:["Double tap on the ground sends the selected units, with a green ring on the ground","Water maps (Islands and others) show their land on Android again","Removed the white stripes on phone screens","A single tap on empty ground clears the selection"],ko:["땅을 두 번 탭하면 선택한 유닛이 이동하고 초록색 원이 표시됩니다","물이 있는 지도(군도 등)에서 안드로이드 지형이 다시 보입니다","휴대폰 화면의 흰 줄무늬 제거","빈 땅을 한 번 탭하면 선택이 해제됩니다"]}],
  ["0.9.1","2026-12-08",{ru:["Управление касаниями: камера двумя пальцами, щипок для зума","Интерфейс телефона увеличен под размер экрана","Исправлены парящие камни, болото в центре «Перекрёстка» и вид от третьего лица (V)","Новое окно классических карт"],en:["Touch controls: two-finger camera, pinch to zoom","The phone interface scales to the screen","Fixed floating rocks, the swamp in the centre of Crossroads and the third-person view (V)","New classic maps window"],ko:["터치 조작: 두 손가락 카메라 이동, 핀치 줌","휴대폰 화면 크기에 맞춘 인터페이스 확대","떠 있는 바위, 교차로 중앙 늪지, 3인칭 시점(V) 수정","새 클래식 지도 창"]}],
  ["0.9.0","2026-12-07",{ru:["Первая открытая бета: Windows и Android","Четыре уровня графики, включая «Ультра» для флагманов","Меню и интерфейс на русском, английском и корейском","Новая заставка и иконка игры"],en:["First open beta: Windows and Android","Four graphics levels, including Ultra for flagship phones","Menus and interface in Russian, English and Korean","New splash screen and game icon"],ko:["첫 오픈 베타: Windows 및 Android","플래그십 기기용 울트라를 포함한 4단계 그래픽","러시아어·영어·한국어 메뉴와 인터페이스","새 스플래시 화면과 게임 아이콘"]}]
@@ -348,7 +350,7 @@ en:{"nav.how": "How to play", "hw.h": "How to play", "hw.lead": "The key rules o
 "pr.h":"Achievements and progress","pr.lead":"Development points from matches raise your account level. Each level opens a new part of the beast army. The way to level 12 takes about 3–4 months of normal play.",
 "l7.h":"Beast Soldiers","l7.p":"choose your totem by birth year","l8.h":"Robots and planets","l8.p":"12 planet maps","l9.h":"Tanks","l9.p":"premium totem tanks","l10.h":"Planes","l10.p":"your totem's air force","l11.h":"Bunkers and AA","l11.p":"base defence","l12.h":"Main Building","l12.p":"totem fortress, limit 36",
 "ru.h":"Beta rules","ru1.h":"Demo version","ru1.p":"The beta is free and runs for 90 days from the first launch. Purchases in the demo are paid with experience points, not money.","ru2.h":"Player data","ru2.p":"Your profile and settings are stored on your device. There are no online accounts or multiplayer in the beta.","ru3.h":"Feedback","ru3.p":"Found a bug? Write in the comments on the YouTube channel and attach a screenshot. A full privacy policy will appear before the store release.","nav.game":"Game","nav.totems":"Totems","nav.shots":"Screenshots","nav.live":"Streams","nav.news":"News","nav.dl":"Download",
-"hero.tag":"Real-time strategy: four armies, twelve totems of the Eastern calendar and one planet to hold.","hero.badge":"Free beta 0.9.2 · Windows and Android","btn.win":"Download for Windows","btn.apk":"Download for Android",
+"hero.tag":"Real-time strategy: four armies, twelve totems of the Eastern calendar and one planet to hold.","hero.badge":"Free beta 0.9.3 · Windows and Android","btn.win":"Download for Windows","btn.apk":"Download for Android",
 "fact.1":"<b>4</b> armies per match","fact.2":"<b>12</b> totems","fact.3":"<b>18</b> maps","fact.4":"<b>3</b> languages",
 "game.h":"Command an army of beasts","game.lead":"Four commanders start in the corners of the map. Mine stone and gas, build your base, unlock new troops and decide whom to ally with and whom to wipe off the map. You choose the match length, from 10 minutes; the rivals are a strong AI.",
 "f1.h":"Economy and base","f1.p":"Stone and gas, conveyors, bunkers and AA. The Main Building holds your whole army: lose it and you lose.",
@@ -363,16 +365,16 @@ en:{"nav.how": "How to play", "hw.h": "How to play", "hw.lead": "The key rules o
 "m1.h":"6 classic maps","m1.p":"Levels 1–7: the river crossing, islands with four bridges, mountains with narrow passes and other battlefields.",
 "m2.h":"12 zodiac planets","m2.p":"From level 8, the home of every totem: the Ox's red canyons, the Rabbit's giant forest, the Rooster's golden islands, the Wolf's ice tundra…",
 "yt.h":"Streams and videos","yt.h3":"AI vs AI matches live","yt.p":"The channel streams full matches: four armies fight with no human player. This is how we check the balance before every version.","yt.btn":"YouTube channel",
-"news.h":"News and changes","dl.h":"Download the free beta","dl.lead":"Version 0.9.2. Free, no sign-up, no ads. The demo runs for 90 days from the first launch.",
+"news.h":"News and changes","dl.h":"Download the free beta","dl.lead":"Version 0.9.3. Free, no sign-up, no ads. The demo runs for 90 days from the first launch.",
 "dl.size":"Size","dl.sys":"System","dl.winsys":"Windows 10/11, 64-bit, DirectX 11","dl.apksys":"Android, 64-bit · a flagship is best",
 "dl.w1":"Unzip the archive to any folder.","dl.w2":"Run “FILIAL RATE.exe”.","dl.w3":"If Windows says “Windows protected your PC”, click “More info” → “Run anyway”.",
 "dl.a1":"Download the APK to your phone.","dl.a2":"Allow installs from this source when the phone asks.","dl.a3":"A new version installs over the old one; progress is kept.",
-"dl.note":"The files are hosted on itch.io. Google Play and the App Store come later.","foot":"All rights reserved.","soon":"Coming soon"},
+"dl.note":"The files are hosted on itch.io. Google Play and the App Store come later.","dl.follow":"Follow the site / subscribe to updates: every new version appears in News and changes above.","foot":"All rights reserved.","soon":"Coming soon"},
 ko:{"nav.how": "플레이 방법", "hw.h": "플레이 방법", "hw.lead": "자원 채굴부터 기지 점령까지, 경기의 핵심 규칙입니다.", "hw1.h": "자원", "hw1.p": "돌과 가스를 채굴하며 시작하세요. 기지 패널에서 업그레이드를 연구하면 채굴 속도를 높일 수 있습니다.", "hw2.h": "고용 체인", "hw2.p": "군대는 단계별로 해금됩니다. 병사 5명을 만들면 로봇이, 로봇 5대를 만들면 탱크가, 탱크 5대를 만들면 비행기가 해금됩니다.", "hw3.h": "손실과 체인 초기화", "hw3.p": "전투 중에는 살아 있는 유닛만 체인을 유지합니다. 비행기가 격추되면 체인 전체가 초기화됩니다. 로봇과 탱크가 살아 있어도 다시 병사부터 만들어야 합니다. 유닛을 지키세요!", "hw4.h": "엔지니어", "hw4.p": "일반 병사를 선택하면 초상화 아래에 '엔지니어로 변환' 버튼이 나타납니다.", "hw5.h": "기지 점령", "hw5.p": "적의 본부 건물은 엔지니어만 점령할 수 있습니다. 건물로 이동시키기만 하면 됩니다. 공격 반경 안에 적 유닛이 없으면 기지는 즉시 내 것이 됩니다.", "hw6.h": "기지 탈환", "hw6.p": "자기 기지를 되찾을 때 적은 엔지니어가 필요 없습니다. 방어 중인 벙커를 파괴하면 기지가 자동으로 적에게 돌아갑니다.", "hw7.h": "공중 엔지니어", "hw7.p": "계정 레벨 6부터 비행기도 엔지니어가 될 수 있습니다. 적 본부 건물 위를 날아가기만 하면 자동으로 점령됩니다.", "hw8.h": "탱크 지원", "hw8.p": "엔지니어 비행기가 탱크 근처를 날면 탱크의 시야와 사거리가 늘어나지만 발사 속도는 조금 느려집니다. 장거리 포격에 활용하세요!","nav.ach":"성장","nav.rules":"규칙","nav.lang":"언어","nav.yt":"YouTube 채널","foot.license":"라이선스 계약",
 "pr.h":"업적과 성장","pr.lead":"경기에서 얻는 성장 포인트가 계정 레벨을 올립니다. 레벨마다 야수 군단의 새로운 병과가 열립니다. 12레벨까지는 일반적인 플레이로 약 3–4개월이 걸립니다.",
 "l7.h":"야수 병사","l7.p":"출생 연도로 토템 선택","l8.h":"로봇과 행성","l8.p":"행성 지도 12개","l9.h":"탱크","l9.p":"토템 프리미엄 탱크","l10.h":"비행기","l10.p":"토템 공군","l11.h":"벙커와 대공포","l11.p":"기지 방어","l12.h":"본부","l12.p":"토템 요새, 한도 36",
 "ru.h":"베타 규칙","ru1.h":"데모 버전","ru1.p":"베타는 무료이며 첫 실행부터 90일간 이용할 수 있습니다. 데모의 구매는 돈이 아니라 경험치로 결제합니다.","ru2.h":"플레이어 데이터","ru2.p":"프로필과 설정은 기기에 저장됩니다. 베타에는 온라인 계정과 멀티플레이가 없습니다.","ru3.h":"피드백","ru3.p":"오류를 발견하셨나요? YouTube 채널 댓글에 스크린샷과 함께 남겨 주세요. 전체 개인정보 처리방침은 스토어 출시 전에 공개됩니다.","nav.game":"게임","nav.totems":"토템","nav.shots":"스크린샷","nav.live":"방송","nav.news":"소식","nav.dl":"다운로드",
-"hero.tag":"실시간 전략: 네 개의 군대, 십이지 토템, 그리고 지켜내야 할 하나의 행성.","hero.badge":"무료 베타 0.9.2 · Windows 및 Android","btn.win":"Windows용 다운로드","btn.apk":"Android용 다운로드",
+"hero.tag":"실시간 전략: 네 개의 군대, 십이지 토템, 그리고 지켜내야 할 하나의 행성.","hero.badge":"무료 베타 0.9.3 · Windows 및 Android","btn.win":"Windows용 다운로드","btn.apk":"Android용 다운로드",
 "fact.1":"경기당 <b>4</b>개 군대","fact.2":"<b>12</b> 토템","fact.3":"<b>18</b>개 지도","fact.4":"<b>3</b>개 언어",
 "game.h":"야수 군단을 지휘하라","game.lead":"네 명의 지휘관이 지도의 네 모서리에서 시작합니다. 돌과 가스를 채취하고 기지를 세우고 새로운 병력을 해금하며, 누구와 동맹을 맺고 누구를 지도에서 지울지 결정하세요. 경기 시간은 10분부터 직접 정할 수 있으며, 상대는 강력한 AI입니다.",
 "f1.h":"경제와 기지","f1.p":"돌과 가스, 컨베이어, 벙커와 대공포. 본부가 모든 병력을 지탱합니다. 본부를 잃으면 패배합니다.",
@@ -387,11 +389,11 @@ ko:{"nav.how": "플레이 방법", "hw.h": "플레이 방법", "hw.lead": "자�
 "m1.h":"클래식 지도 6개","m1.p":"레벨 1–7: 강의 교차로, 다리 네 개의 군도, 좁은 통로의 산악 지대 등.",
 "m2.h":"십이지 행성 12개","m2.p":"레벨 8부터 각 토템의 고향: 소의 붉은 협곡, 토끼의 거목의 숲, 닭의 황금 군도, 늑대의 얼음 툰드라…",
 "yt.h":"방송과 영상","yt.h3":"AI 대 AI 생방송 경기","yt.p":"채널에서 네 군대가 사람 없이 싸우는 전체 경기를 방송합니다. 매 버전 전에 이렇게 밸런스를 점검합니다.","yt.btn":"YouTube 채널",
-"news.h":"소식과 변경 사항","dl.h":"무료 베타 다운로드","dl.lead":"버전 0.9.2. 무료, 가입·광고 없음. 데모는 첫 실행부터 90일간 이용할 수 있습니다.",
+"news.h":"소식과 변경 사항","dl.h":"무료 베타 다운로드","dl.lead":"버전 0.9.3. 무료, 가입·광고 없음. 데모는 첫 실행부터 90일간 이용할 수 있습니다.",
 "dl.size":"크기","dl.sys":"시스템","dl.winsys":"Windows 10/11, 64비트, DirectX 11","dl.apksys":"Android, 64비트 · 플래그십 권장",
 "dl.w1":"압축 파일을 원하는 폴더에 풉니다.","dl.w2":"“FILIAL RATE.exe”를 실행합니다.","dl.w3":"“Windows의 PC 보호” 창이 뜨면 “추가 정보” → “실행”을 누르세요.",
 "dl.a1":"휴대폰에 APK를 다운로드합니다.","dl.a2":"휴대폰이 물으면 이 출처의 설치를 허용합니다.","dl.a3":"새 버전은 기존 버전 위에 설치되며 진행 상황이 유지됩니다.",
-"dl.note":"파일은 itch.io에서 제공됩니다. Google Play와 App Store는 추후 출시됩니다.","foot":"모든 권리 보유.","soon":"곧 공개"},
+"dl.note":"파일은 itch.io에서 제공됩니다. Google Play와 App Store는 추후 출시됩니다.","dl.follow":"사이트를 팔로우하고 업데이트를 구독하세요. 새 버전은 위의 '소식과 변경 사항'에 올라옵니다.","foot":"모든 권리 보유.","soon":"곧 공개"},
 ru:{"soon":"Скоро"}
 };
 const RU_T={'nav.dl':'Скачать','nav.live':'Трансляции','nav.news':'Новости','btn.apk':'Скачать для Android','btn.win':'Скачать для Windows','nav.ach':'Прогресс','nav.rules':'Правила','nav.lang':'Язык','nav.yt':'Канал на YouTube'};
